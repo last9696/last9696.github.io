@@ -24,12 +24,21 @@ class Ball {
     this.velY = velY;
     this.color = color;
     this.size = size;
+    this.number = random(1, 9);
   }
    draw() {
     ctx.beginPath();
     ctx.fillStyle = this.color;
     ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
     ctx.fill();
+
+    ctx.font = "bold 40px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "white";
+    ctx.fillText(this.number, this.x, this.y);
+    ctx.strokeText(this.number, this.x, this.y);
+
   }
   update() {
     if (this.x + this.size >= width) {
@@ -59,7 +68,6 @@ class Ball {
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < this.size + ball.size) {
-          ball.color = this.color = randomRGB();
         }
       }
     }
